@@ -1,0 +1,30 @@
+.rating-page { max-width: 760px; }
+
+.rating-controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 14px 0; }
+
+.sort-btn.active { background-color: #b9e4b1; border-color: #9bcf92; color: #2f5d2a; }
+
+.rating-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 14px; }
+
+.rating-table th, .rating-table td { padding: 8px 6px; border-bottom: 1px solid #eee; text-align: left; }
+
+.rating-table th { background: #f4f4f4; }
+
+.rating-table tr.me td { background: #eaf6e7; font-weight: 600; }
+
+.rating-empty { color: #777; font-size: 14px; }
+
+.my-bests { text-align: left; margin-bottom: 16px; }
+
+.list-block { text-align: left; margin-bottom: 14px; }
+
+.page-buttons { display: flex; gap: 10px; justify-content: center; margin: 6px 0 16px; }
+
+@media (min-width: 1000px) {
+    .rating-page { max-width: 1000px; }
+    .rating-page .living-title { min-height: 52px; padding: 6px 12px; }
+    .rating-controls { margin: 8px 0; }
+    .rating-table th, .rating-table td { padding: 5px 6px; }
+    #best-list { columns: 2; column-gap: 24px; }
+    #best-list li { break-inside: avoid; }
+}

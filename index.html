@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Геометрический поиск</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/logo.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body class="ambient-page">
+    <div class="ambient-shapes" aria-hidden="true">
+        <span class="triangle" style="--size:48px;--x:5%;--y:18%;--tone:#8bc783;--duration:6s;--delay:-0.0s"></span>
+        <span class="triangle" style="--size:70px;--x:83%;--y:20%;--tone:#e9b65a;--duration:7s;--delay:-0.7s"></span>
+        <span class="triangle" style="--size:92px;--x:12%;--y:42%;--tone:#83b9dc;--duration:8s;--delay:-1.4s"></span>
+        <span class="triangle" style="--size:48px;--x:3%;--y:72%;--tone:#8bc783;--duration:10s;--delay:-2.8s"></span>
+        <span class="triangle" style="--size:70px;--x:78%;--y:75%;--tone:#e9b65a;--duration:6s;--delay:-3.5s"></span>
+        <span class="triangle" style="--size:92px;--x:20%;--y:90%;--tone:#83b9dc;--duration:7s;--delay:-4.2s"></span>
+        <span class="triangle" style="--size:114px;--x:94%;--y:88%;--tone:#b6a0d8;--duration:8s;--delay:-4.9s"></span>
+        <span class="triangle" style="--size:70px;--x:72%;--y:38%;--tone:#e9b65a;--duration:10s;--delay:-6.3s"></span>
+    </div>
+    <header class="site-header">
+    <a class="logo" href="https://uwnueq-art.github.io/site-luckybird/" title="Переход на главную страницу" aria-label="Lucky Bird: на главную">
+    <span class="logo__symbol">
+    <span class="logo__head"></span>
+    <span class="logo__crest"></span>
+    <span class="logo__body"></span>
+    <span class="logo__wing logo__wing_top"></span>
+    <span class="logo__wing logo__wing_mid"></span>
+    <span class="logo__wing logo__wing_bot"></span>
+    <span class="logo__tail logo__tail_f1"></span>
+    <span class="logo__tail logo__tail_f2"></span>
+    <span class="logo__tail logo__tail_f3"></span>
+    </span>
+            <span class="logo__caption"></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="header-menu"><span aria-hidden="true">☰</span></button>
+        <div class="header-menu" id="header-menu">
+        <nav class="tabs" aria-label="Разделы сайта">
+            <a class="tab active" href="index.html" title="Переход на главную страницу" aria-current="page">главная</a>
+            <a class="tab" href="pages/game.html" title="Переход к игре" id="tab-play" data-auth="pages/player.html">играть</a>
+            <a class="tab" href="pages/rating.html" title="Переход к таблице рейтинга">рейтинг</a>
+            <button class="tab tab-help" id="btn-rules" type="button" title="Правила игры" aria-label="Правила игры">?</button>
+        </nav>
+        <div class="header-player">
+            <span>Игрок: <strong id="player-badge">не выбран</strong></span>
+            <a class="switch-btn" id="switch-player" href="pages/player.html" title="Переход на страницу смены игрока">Выбрать игрока</a>
+        </div>
+        </div>
+    </header>
+
+    <div class="progress-row">
+        <section class="player-progress" aria-labelledby="progress-title">
+            <div class="progress-heading"><strong id="progress-title">Прогресс прохождения</strong><span id="progress-count">0 из 11</span></div>
+            <progress id="player-progress" max="11" value="0" aria-labelledby="progress-title progress-count"></progress>
+            <p id="progress-note" class="hint">Выберите игрока, чтобы увидеть личный прогресс.</p>
+        </section>
+    </div>
+
+    <main class="page home-page">
+        <div class="living-title">
+            <h1 id="magnetic-title">Геометрический поиск</h1>
+        </div>
+        <p class="lead">Игра для проверки и тренировки внимания и реакции. Вам нужно кликать, искать и сортировать разные геометрические фигуры. Каждая игра длится 30 секунд, результаты попадают в рейтинг</p>
+        <section class="player-box" id="player-box">
+            <p id="player-text">Перед тем как начать играть, добавьте игрока.</p>
+            <button id="btn-player" class="primary">Добавить участника или выбрать</button>
+        </section>
+        <div class="menu-options">
+            <label class="open-all" title="Включить свободный доступ ко всем уровням без прохождения">
+                <input type="checkbox" id="menu-open-all"> Режим проверки
+            </label>
+        </div>
+        <p id="menu-hint" class="hint"></p>
+        <div id="menu-grid" class="menu-grid">
+            <div class="menu-level-group">
+                <h3>Уровень 1: Поиск и клики</h3>
+                <button type="button" disabled>1.1 Поиск по цвету (закрыто)</button>
+                <button type="button" disabled>1.2 Перевертыши (закрыто)</button>
+                <button type="button" disabled>1.3 Хитрые фигурки (закрыто)</button>
+                <button type="button" disabled>1.4 Подбери размер и цвет (закрыто)</button>
+            </div>
+            <div class="menu-level-group">
+                <h3>Уровень 2: Сортировка</h3>
+                <button type="button" disabled>2.1 Сортировка по цвету (закрыто)</button>
+                <button type="button" disabled>2.2 Летающие фигурки (закрыто)</button>
+                <button type="button" disabled>2.3 Сортировка хитрых фигурок (закрыто)</button>
+            </div>
+            <div class="menu-level-group">
+                <h3>Уровень 3: Динамика и реакция</h3>
+                <button type="button" disabled>3.1 На скорость (закрыто)</button>
+                <button type="button" disabled>3.2 Красные ловушки (закрыто)</button>
+                <button type="button" disabled>3.3 Острый треугольник (закрыто)</button>
+                <button type="button" disabled>3.4 Зеленый и красный (закрыто)</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/rules.js"></script>
+    <script src="js/header.js"></script>
+    <script src="js/home.js"></script>
+    <script src="js/ambient.js"></script>
+    <script src="js/magnetic-title.js"></script>
+</body>
+</html>

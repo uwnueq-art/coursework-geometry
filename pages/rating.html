@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рейтинг: Геометрический поиск</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/logo.css">
+    <link rel="stylesheet" href="../css/rating.css">
+</head>
+<body class="ambient-page">
+    <div class="ambient-shapes" aria-hidden="true">
+        <span class="triangle" style="--size:48px;--x:5%;--y:18%;--tone:#8bc783;--duration:6s;--delay:-0.0s"></span>
+        <span class="triangle" style="--size:70px;--x:83%;--y:20%;--tone:#e9b65a;--duration:7s;--delay:-0.7s"></span>
+        <span class="triangle" style="--size:92px;--x:12%;--y:42%;--tone:#83b9dc;--duration:8s;--delay:-1.4s"></span>
+        <span class="triangle" style="--size:48px;--x:3%;--y:72%;--tone:#8bc783;--duration:10s;--delay:-2.8s"></span>
+        <span class="triangle" style="--size:70px;--x:78%;--y:75%;--tone:#e9b65a;--duration:6s;--delay:-3.5s"></span>
+        <span class="triangle" style="--size:92px;--x:20%;--y:90%;--tone:#83b9dc;--duration:7s;--delay:-4.2s"></span>
+        <span class="triangle" style="--size:114px;--x:94%;--y:88%;--tone:#b6a0d8;--duration:8s;--delay:-4.9s"></span>
+        <span class="triangle" style="--size:70px;--x:72%;--y:38%;--tone:#e9b65a;--duration:10s;--delay:-6.3s"></span>
+    </div>
+    <header class="site-header">
+        <a class="logo" href="../index.html" title="Переход на главную страницу" aria-label="Lucky Bird: на главную">
+            <span class="logo__symbol">
+    <span class="logo__head"></span>
+    <span class="logo__crest"></span>
+    <span class="logo__body"></span>
+    <span class="logo__wing logo__wing_top"></span>
+    <span class="logo__wing logo__wing_mid"></span>
+    <span class="logo__wing logo__wing_bot"></span>
+    <span class="logo__tail logo__tail_f1"></span>
+    <span class="logo__tail logo__tail_f2"></span>
+    <span class="logo__tail logo__tail_f3"></span>
+    </span>
+            <span class="logo__caption"></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="header-menu"><span aria-hidden="true">☰</span></button>
+        <div class="header-menu" id="header-menu">
+        <nav class="tabs" aria-label="Разделы сайта">
+            <a class="tab" href="../index.html" title="Переход на главную страницу">главная</a>
+            <a class="tab" href="game.html" title="Переход к игре" id="tab-play" data-auth="player.html">играть</a>
+            <a class="tab active" href="rating.html" title="Переход к таблице рейтинга" aria-current="page">рейтинг</a>
+            <button class="tab tab-help" id="btn-rules" type="button" title="Правила игры" aria-label="Правила игры">?</button>
+        </nav>
+        <div class="header-player">
+            <span>Игрок: <strong id="player-badge"></strong></span>
+            <a class="switch-btn" id="switch-player" href="player.html" title="Переход на страницу смены игрока">Сменить игрока</a>
+        </div>
+        </div>
+    </header>
+
+    <main class="page rating-page">
+        <div class="living-title">
+            <h1 id="magnetic-title">Рейтинг</h1>
+        </div>
+        <p class="lead">Игрок: <strong id="rating-player"></strong></p>
+        <div class="rating-controls">
+            <button class="sort-btn" data-sort="score" title="Сортировать таблицу по баллам">По счету</button>
+            <button class="sort-btn" data-sort="name" title="Сортировать таблицу по алфавиту">По имени</button>
+            <button class="sort-btn" data-sort="date" title="Сортировать таблицу по времени игры">По дате</button>
+            <button id="btn-clear-rating" title="Удалить все данные из таблицы">Очистить рейтинг</button>
+        </div>
+        <table class="rating-table">
+            <thead><tr><th>№</th><th>Игрок</th><th>Общий счет</th><th>Пройдено</th><th>Игр</th><th>Последняя игра</th></tr></thead>
+            <tbody id="rating-body"></tbody>
+        </table>
+        <p id="rating-empty" class="rating-empty">Пока нет результатов</p>
+        <div class="panel-block list-block">
+            <div class="panel-title">Лучшие результаты</div>
+            <ul id="best-list" class="panel-list"></ul>
+        </div>
+    </main>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/rules.js"></script>
+    <script src="../js/header.js"></script>
+    <script src="../js/rating.js"></script>
+    <script src="../js/ambient.js"></script>
+    <script src="../js/magnetic-title.js"></script>
+</body>
+</html>
