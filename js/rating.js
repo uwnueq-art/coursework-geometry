@@ -55,7 +55,7 @@ function renderRating() {
 function clearRating() {
     if (!confirm('Очистить весь рейтинг? Результаты всех игроков будут удалены.')) return;
     try { localStorage.removeItem(APP_ID + '.players'); } catch (e) { alert('Не удалось очистить рейтинг.'); return; }
-    if (currentPlayer) {
+    if (currentPlayer && !isTestMode()) {
         writeUser({ name: currentPlayer, level: ORDER[0], score: 0 });
     }
     renderRating();
