@@ -66,7 +66,8 @@ function bestScore(name, subKey) {
 }
 
 function isTestMode() {
-    return !location.pathname.endsWith('/rating.html') && !location.pathname.endsWith('/player.html') && readStorage(APP_ID + '.openAll', false) === true;
+    try { return localStorage.getItem(APP_ID + '.openAll') === 'true'; }
+    catch (error) { return false; }
 }
 
 function startTestMode() {
@@ -82,7 +83,8 @@ function endTestMode() {
 }
 
 function setTestMode(v) {
-    if (!writeStorage(APP_ID + '.openAll', Boolean(v))) { alert('Не удалось изменить режим проверки.'); return; }
+    try { localStorage.setItem(APP_ID + '.openAll', String(Boolean(v))); }
+    catch (error) { alert('Не удалось изменить режим проверки.'); return; }
     if (v) startTestMode();
     else endTestMode();
 }
@@ -160,7 +162,7 @@ function saveResult(name, subKey, score, passed, reason = 'time') {
     });
     if (p.history.length > 500) p.history = p.history.slice(-500);
 
-    if (testing || key === normalizeName(TEST_PLAYER_NAME)) {
+    if (testing) {
         testPlayer = p;
         return { record, best: Number(p.best[subKey]) || 0, total: p.total, rank: 0, count: 0, allPassed: ORDER.every(k => p.passed[k]) };
     }
