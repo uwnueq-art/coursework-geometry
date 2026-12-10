@@ -28,7 +28,7 @@ function renderPlayers() {
 }
 
 function selectPlayer(name) {
-    setTestMode(false);
+    if (isTestMode()) setTestMode(false);
     setPlayer(name);
     location.href = '../index.html';
 }
